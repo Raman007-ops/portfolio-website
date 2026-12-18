@@ -1,136 +1,113 @@
-
 import "./recruiters.css";
 
 function Recruiters() {
-  const quickFacts = [
-    ["role", "Backend Developer (Fresher, B.Tech CS '26)"],
-    ["based in", "Kolkata, India"],
-    [
-      "stack",
-      "Node.js · TypeScript · Express · NestJS · PostgreSQL · MongoDB · Redis",
-    ],
-    ["open to", "Full-time roles + Internships"],
+  const links = [
+    // TODO(resume): docs mark this [RESUME_PDF_URL] — swap when the pdf is uploaded
+    { label: "resume ↗", href: "#", todo: true },
+    { label: "github ↗", href: "https://github.com/Raman007-ops" },
+    // TODO(linkedin): docs mark this [LINKEDIN_URL] — add the real URL
+    { label: "linkedin ↗", href: "#", todo: true },
+    // TODO(email): docs mark this [EMAIL] — swap when the address is confirmed
+    { label: "email me", href: "mailto:raman007@example.com", todo: true },
   ];
 
   const projects = [
     {
-      name: "ProjectFlow",
-      description:
-        "A multi-tenant project management SaaS. I built the entire backend, including authentication, organizations, tasks, comments, invites, and real-time notifications.",
-      link: "https://github.com/Raman007-ops/project_manageent-saas",
+      name: "projectflow",
+      blurb:
+        "a multi-tenant project management saas. i built the whole backend: auth, organizations, tasks, comments, invites, real-time notifications.",
+      href: "https://github.com/Raman007-ops/project_manageent-saas",
     },
     {
-      name: "SecureBrowserGuard",
-      description:
-        "A browser extension that detects suspicious and malicious links before you click them.",
-      link: "https://github.com/Raman007-ops/phishing-detection-Extension",
+      name: "securebrowserguard",
+      blurb: "a browser extension that catches suspicious and malicious links before you click them.",
+      href: "https://github.com/Raman007-ops/phishing-detection-Extension",
     },
     {
-      name: "RetailOS",
-      description:
-        "A multi-tenant SaaS for retail inventory and order management.",
-      link: "https://github.com/Raman007-ops/retailos-saas",
+      // TODO(retailos): docs mark both the link and the one-liner as placeholders
+      name: "retailos",
+      blurb: "[RETAILOS_ONE_LINER]",
+      href: "#",
+      todo: true,
     },
   ];
 
   return (
-    <section id="recruiters" className="section section-dark">
-      <div className="container">
-
-        {/* Header */}
-        <div className="recruiters-header">
-          <h2 className="recruiters-heading">
-            Are you a recruiter? 👀
-          </h2>
-
+    <section id="recruiters" className="recruiters">
+      <div className="recruiters-inner">
+        <header className="recruiters-header">
+          <h2>are you a recruiter? 👀</h2>
           <p className="recruiters-intro">
-            Hi!! Skip the scroll. Here's everything you need.
+            hi!! skip the scroll. here's everything you need.
           </p>
-        </div>
+        </header>
 
-        {/* Quick Facts */}
-        <div className="recruiters-quick-facts">
-          <ul>
-            {quickFacts.map(([label, value]) => (
-              <li key={label}>
-                <strong>{label}:</strong> {value}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="recruiters-grid">
+          <div className="recruiters-left">
+            <dl className="recruiters-facts">
+              <div>
+                <dt>role</dt>
+                <dd>backend developer (fresher, btech cs '26)</dd>
+              </div>
+              <div>
+                <dt>based in</dt>
+                <dd>kolkata, india</dd>
+              </div>
+              <div>
+                <dt>open to</dt>
+                <dd>full-time roles + internships</dd>
+              </div>
+            </dl>
 
-        {/* Important Links */}
-        <div className="recruiters-links">
-          <div className="link-row">
-            <a
-              href="https://drive.google.com/file/d/1example/resume"
-              className="recruiters-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Resume ↗
-            </a>
+            <h3 className="recruiters-stack-title">stack</h3>
+            <p>languages &amp; frameworks — node.js, typescript, express, nestjs</p>
+            <p>databases — postgresql, mongodb, redis, cassandra</p>
+            <p>tools — postman, vitest, docker, git, linux, grafana, prometheus</p>
 
-            <a
-              href="https://github.com/Raman007-ops"
-              className="recruiters-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub ↗
-            </a>
+            <h3 className="recruiters-links-title">links</h3>
+            <ul className="recruiters-links">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target={link.todo ? undefined : "_blank"}
+                    rel={link.todo ? undefined : "noopener noreferrer"}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <a
-              href="https://linkedin.com/in/ramanpatra"
-              className="recruiters-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn ↗
-            </a>
+          <div className="recruiters-right">
+            <h3>things i've built</h3>
+            <ul className="recruiters-projects">
+              {projects.map((project) => (
+                <li key={project.name}>
+                  <p className="recruiters-project-head">
+                    <strong>{project.name}</strong> — {project.blurb}
+                  </p>
+                  <p className="recruiters-project-meta">
+                    <a
+                      href={project.href}
+                      target={project.todo ? undefined : "_blank"}
+                      rel={project.todo ? undefined : "noopener noreferrer"}
+                    >
+                      github ↗
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
 
-            <a
-              href="mailto:raman007@example.com"
-              className="recruiters-link"
-            >
-              Email Me ↗
-            </a>
+            <p className="recruiters-closing">
+              yes, i'm actually open to work. no, this isn't a bit.
+              <br />
+              ps: the resume is a real pdf. your ats can relax. 📄
+            </p>
           </div>
         </div>
-
-        {/* Projects */}
-        <div className="recruiters-projects">
-          <h3>Things I've Built</h3>
-
-          <ul>
-            {projects.map((project) => (
-              <li key={project.name}>
-                <strong>{project.name}:</strong>{" "}
-                {project.description}{" "}
-
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub ↗
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Closing Message */}
-        <div className="recruiters-closing">
-          <p>
-            &gt; Yes, I'm actually open to work. No, this isn't a bit.
-          </p>
-
-          <p>
-            &gt; PS: The resume is a real PDF. Your ATS can relax. 📄
-          </p>
-        </div>
-
       </div>
     </section>
   );

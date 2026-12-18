@@ -5,7 +5,7 @@
   width: 100%;
   margin: 0;
   padding: 0;
-  background: var(--color-main);
+  background: #080808;
   overflow: hidden;
 }
 
@@ -19,21 +19,23 @@
 
 .about-panel {
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   position: relative;
-  background: var(--color-main);
-  will-change: transform;
+  background: #080808;
+  overflow: hidden;
 }
 
 .about-panel-inner {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr;
   gap: 0;
+  will-change: transform;
 }
 
 .about-panel-image {
@@ -48,34 +50,126 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  display: block;
+}
+
+/* Panel 3: image at 70% of the cell (30% smaller), centered on the panel background */
+.about-panel:last-child .about-panel-image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  height: 70%;
 }
 
 .about-panel-content {
   grid-column: 2 / 3;
   height: 100%;
-  padding: 8% 10%;
+  padding: clamp(32px, 5vw, 64px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   position: relative;
 }
 
-.about-panel--reverse .about-panel-image {
-  grid-column: 2 / 3;
+/* Main content - center */
+.about-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 44ch;
+  z-index: 2;
 }
 
-.about-panel--reverse .about-panel-content {
-  grid-column: 1 / 2;
+.about-eyebrow {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #CFCFCF;
+  opacity: 0.7;
+  margin-bottom: clamp(8px, 1vw, 14px);
 }
 
-.about-panel--reverse .about-panel-inner {
-  grid-template-columns: 1fr 1fr;
+.about-statement {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #F2F2F2;
+  margin: 0 0 clamp(12px, 1.8vw, 18px) 0;
+}
+
+.about-paragraph {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #CFCFCF;
+  max-width: 42ch;
+  margin: 0;
+}
+
+/* Corner blocks - top and bottom rows so they anchor to the panel edges and never collide with the centered main block */
+.about-corners-top,
+.about-corners-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  gap: 24px;
+}
+
+.about-corners-bottom {
+  align-items: flex-end;
+}
+
+.about-corner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 22ch;
+}
+
+.about-corner h3 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F2F2F2;
+  margin: 0;
+}
+
+.about-corner p {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #CFCFCF;
+  opacity: 0.8;
+  max-width: 20ch;
+  margin: 0;
+  border-top: 1px solid rgba(207, 207, 207, 0.2);
+  padding-top: 4px;
+}
+
+/* Corner alignment — right-side corners align to the right edge */
+.about-corner--tr,
+.about-corner--br {
+  text-align: right;
+}
+.about-corner--tr p,
+.about-corner--br p {
+  margin-left: auto;
 }
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .about-panel {
-    height: auto !important;
     min-height: 100svh;
     position: relative !important;
     top: auto !important;
@@ -84,7 +178,7 @@
 
 @media (max-width: 1024px) {
   .about-panel-content {
-    padding: 6% 8%;
+    padding: clamp(24px, 4vw, 48px);
   }
 }
 
@@ -102,16 +196,39 @@
   .about-panel-content {
     grid-column: 1 / -1;
     grid-row: 2 / 3;
-    padding: 10% 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: clamp(24px, 6vw, 40px);
+    gap: 32px;
   }
 
-  .about-panel--reverse .about-panel-image {
-    grid-column: 1 / -1;
-    grid-row: 1 / 2;
+  .about-main {
+    text-align: left;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 0; /* stacked layout keeps the 32px gap rhythm, no auto margin */
   }
 
-  .about-panel--reverse .about-panel-content {
-    grid-column: 1 / -1;
-    grid-row: 2 / 3;
+  .about-corners-top,
+  .about-corners-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .about-corner {
+    text-align: left;
+    max-width: none;
+  }
+
+  .about-corner p {
+    margin-left: 0;
+  }
+
+  .about-corner--tr,
+  .about-corner--br {
+    text-align: left;
   }
 }

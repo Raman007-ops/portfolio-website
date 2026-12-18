@@ -3,87 +3,69 @@ import './what-i-do.css';
 function WhatIDo() {
   const products = [
     {
-      id: 1,
-      title: 'Customer Website',
-      subtitle: 'your online front desk',
-      description: 'a website that actually brings in customers, not one that just sits there looking pretty.',
-      features: [
-        'business websites',
-        'landing pages',
-        'service websites',
-        'portfolio websites',
-        'product catalog websites',
-      ],
-      cta: 'see what you get →',
-      ctaLink: '#contact',
+      num: '01',
+      name: 'customer website',
+      pitch: 'your online front desk.',
+      audience: 'local businesses · agencies · companies',
+      outcome:
+        'a clean, fast website that makes it easy for people to find you and get in touch.',
+      inside: 'business sites · landing pages · service sites · portfolios · catalogs',
     },
     {
-      id: 2,
-      title: 'Business OS',
-      subtitle: 'run the whole business from one screen',
-      description: 'ditch the notebooks and the 14 excel sheets. stock, billing, suppliers and profit, all in one place.',
-      features: [
-        'purchases + suppliers',
-        'inventory + stock tracking',
-        'sales + billing',
-        'retailer + customer accounts',
-        'revenue + profit reports',
-        'payment dues',
-        'business analytics',
-      ],
-      cta: 'see what you get →',
-      ctaLink: '#contact',
+      num: '02',
+      name: 'business os',
+      pitch: 'run the whole business from one screen.',
+      audience:
+        'daily distributors · fmcg wholesalers · paint distributors · building material suppliers · retailers',
+      outcome:
+        "know what's in stock, who owes you, and whether you're actually making a profit.",
+      inside:
+        'stock · sales & billing · suppliers & purchases · customer accounts & dues · profit reports',
     },
     {
-      id: 3,
-      title: 'ClientFlow',
-      subtitle: 'never lose a lead again',
-      description: 'every enquiry tracked, every follow-up reminded. so leads stop slipping through the cracks.',
-      features: [
-        'lead management + customer database',
-        'follow-up reminders + automated follow-ups',
-        'sales pipeline',
-        'whatsapp + email notifications',
-        'staff assignment',
-        'conversion analytics',
-        'automated follow-ups',
-      ],
-      cta: 'see what you get →',
-      ctaLink: '#contact',
+      num: '03',
+      name: 'clientflow',
+      pitch: 'never lose a lead again.',
+      audience: 'any business that gets customers through enquiries',
+      outcome:
+        'no lead slips through the cracks — your team always knows who to follow up with, and when.',
+      inside:
+        'leads & customer database · follow-up reminders · sales pipeline · whatsapp & email alerts · staff assignment · conversion analytics',
     },
   ];
 
   return (
-    <section id="what-i-do" className="section section-dark">
+    <section id="what-i-do" className="section section-dark what-i-do">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-heading">what i can do for you</h2>
-          <p className="section-sub">three things. pick one. or all three, i don't judge.</p>
+        <div className="what-i-do-header">
+          <h2 className="what-i-do-title">what i can do for you</h2>
+          <p className="what-i-do-sub">three things. pick one. or all three, i don't judge.</p>
         </div>
-        <div className="products-grid">
+
+        <div className="product-list">
           {products.map((product) => (
-            <article key={product.id} className="product-card">
-              <div className="product-number">{String(product.id).padStart(2, '0')}</div>
-              <div className="product-content">
-                <h3 className="product-title">{product.title}</h3>
-                <p className="product-subtitle">{product.subtitle}</p>
-                <p className="product-description">{product.description}</p>
-                <ul className="product-features">
-                  {product.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <a href={product.ctaLink} className="product-cta">
-                  {product.cta}
-                </a>
+            <article key={product.name} className="product">
+              <div className="product-head">
+                <span className="product-num">{product.num}</span>
+                <h3>{product.name}</h3>
+                <p className="product-pitch">{product.pitch}</p>
               </div>
+              <div className="product-detail">
+                <p className="product-meta">for: {product.audience}</p>
+                <p>{product.outcome}</p>
+                <p className="product-meta">inside: {product.inside}</p>
+              </div>
+              <a className="product-cta" href="#contact">
+                see what you get →
+              </a>
             </article>
           ))}
         </div>
-        <p className="products-note">
+
+        <p className="what-i-do-note">
           not sure which one you need? tell me your problem. i'll tell you.
         </p>
-        <a href="#contact" className="btn btn-primary tell-problem">
+        <a href="#contact" className="btn btn-primary">
           tell me your problem →
         </a>
       </div>
