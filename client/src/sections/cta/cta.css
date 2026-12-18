@@ -1,0 +1,36 @@
+.cta {
+  padding: 60px 0;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.cta-supporting {
+  font-size: 1.125rem;
+  color: rgba(30, 30, 30, 0.8);
+  margin: 0 0 32px;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+
+.cta-note {
+  font-size: 0.875rem;
+  color: rgba(30, 30, 30, 0.6);
+  margin: 0;
+}
