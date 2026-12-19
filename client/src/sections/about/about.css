@@ -17,35 +17,35 @@
   gap: 0;
 }
 
+/* Panel - no fixed height, content determines height */
 .about-panel {
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
+  display: block;
   position: relative;
   background: #080808;
   overflow: hidden;
+  /* no min-height - content determines height */
+  margin: 0 auto;
 }
 
+/* Inner grid - two columns, stretch to same height so image and text match */
 .about-panel-inner {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr;
+  align-items: stretch;
   gap: 0;
-  will-change: transform;
 }
 
+/* Image column wrapper - position: relative, overflow: hidden, no height (text sets panel height) */
 .about-panel-image {
-  grid-column: 1 / 2;
-  height: 100%;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+  /* no height - image will follow text height via absolute positioning */
 }
 
 .about-panel-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -53,27 +53,17 @@
   display: block;
 }
 
-/* Panel 3: image at 70% of the cell (30% smaller), centered on the panel background */
-.about-panel:last-child .about-panel-image img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 70%;
-  height: 70%;
-}
+/* Restore original last-panel centering rule removed - all images now use absolute inset */
 
+/* Text column - grid with rows for corners and main content; height depends on content */
 .about-panel-content {
-  grid-column: 2 / 3;
-  height: 100%;
-  padding: clamp(32px, 5vw, 64px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  gap: 12px;
 }
 
-/* Main content - center */
+/* Main content - centered in the middle grid row */
 .about-main {
   display: flex;
   flex-direction: column;
@@ -84,50 +74,54 @@
   z-index: 2;
 }
 
+/* Eyebrow - 10% larger from current 0.7rem */
 .about-eyebrow {
   font-family: 'Manrope', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #CFCFCF;
   opacity: 0.7;
-  margin-bottom: clamp(8px, 1vw, 14px);
+  margin-bottom: clamp(6px, 0.8vw, 10px);
 }
 
+/* Statement - 10% larger from current clamp(1rem, 1.4vw, 1.25rem) */
 .about-statement {
   font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #F2F2F2;
-  margin: 0 0 clamp(12px, 1.8vw, 18px) 0;
+  margin: 0 0 clamp(11px, 1.65vw, 15px) 0;
 }
 
+/* Paragraph - 10% larger from current clamp(0.85rem, 1vw, 0.95rem), min 15px */
 .about-paragraph {
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-size: clamp(1.05rem, 1.21vw, 1.17rem);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.5;
   color: #CFCFCF;
   max-width: 42ch;
   margin: 0;
 }
 
-/* Corner blocks - top and bottom rows so they anchor to the panel edges and never collide with the centered main block */
+/* Corner blocks - top and bottom rows anchoring to panel edges */
 .about-corners-top,
 .about-corners-bottom {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
-  gap: 24px;
+  gap: 16px;
 }
 
 .about-corners-bottom {
   align-items: flex-end;
 }
 
+/* Corner labels - 10% larger */
 .about-corner {
   display: flex;
   flex-direction: column;
@@ -137,7 +131,7 @@
 
 .about-corner h3 {
   font-family: 'Archivo Black', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.85rem; /* 10% larger from 0.7rem, above 12px minimum (~12.1px) */
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -147,7 +141,7 @@
 
 .about-corner p {
   font-family: 'Manrope', sans-serif;
-  font-size: 0.8rem;
+  font-size: 1.03125rem; /* 10% larger from 0.9375rem ≈ 16.5px, above 15px minimum */
   font-weight: 400;
   color: #CFCFCF;
   opacity: 0.8;
@@ -157,7 +151,7 @@
   padding-top: 4px;
 }
 
-/* Corner alignment — right-side corners align to the right edge */
+/* Right-side corners align to right edge */
 .about-corner--tr,
 .about-corner--br {
   text-align: right;
@@ -176,38 +170,26 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .about-panel-content {
-    padding: clamp(24px, 4vw, 48px);
-  }
-}
-
+/* Mobile - stack image above text, preserve text grid structure */
 @media (max-width: 768px) {
   .about-panel-inner {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr; /* single column - image on top, text below */
   }
 
   .about-panel-image {
-    grid-column: 1 / -1;
-    grid-row: 1 / 2;
+    aspect-ratio: 16/10; /* fixed ratio, not taller */
+    /* height: auto overridden from global 100% */
   }
 
   .about-panel-content {
-    grid-column: 1 / -1;
-    grid-row: 2 / 3;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: clamp(24px, 6vw, 40px);
-    gap: 32px;
+    /* Keep grid structure: auto 1fr auto for corners/main/corners */
   }
 
   .about-main {
     text-align: left;
     align-items: flex-start;
     width: 100%;
-    margin-bottom: 0; /* stacked layout keeps the 32px gap rhythm, no auto margin */
+    margin-bottom: 0;
   }
 
   .about-corners-top,

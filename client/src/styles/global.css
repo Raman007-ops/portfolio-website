@@ -17,11 +17,13 @@
 
 body {
   margin: 0;
-  background: var(--color-main);
+  padding: 0;
+  background: #080808;
   color: var(--text);
   font-family: var(--font-body);
   font-weight: 400;
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -29,12 +31,6 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 400;
   line-height: 1.1;
   color: var(--text);
-}
-
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
 /* Buttons */
@@ -75,17 +71,27 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
+/* Shared content container - used inside sections */
+.section-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+
 /* Section base */
 .section {
+  width: 100%;
   padding: 60px 0;
 }
 
+/* Dark section uses the brand dark background */
 .section-dark {
-  background: var(--color-main);
+  background: #080808;
   color: var(--text);
 }
 
+/* Light section - keep as designed */
 .section-light {
-  background: var(--color-light);
-  color: var(--color-main);
+  background: #CFCFCF;
+  color: #141414;
 }

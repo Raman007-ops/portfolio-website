@@ -1,0 +1,15 @@
+# See https://github.com/github/gitignore/blob/main/Node.gitignore
+node_modules/
+/dist
+/.vite
+
+# Environment variables
+.env*
+*.local.env
+
+# IDE
+.vscode/
+.idea/
+
+# Impeccable
+.impeccable/

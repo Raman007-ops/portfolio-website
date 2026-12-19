@@ -67,18 +67,20 @@ function About() {
       if (panels.length < 2) return;
 
       panels.forEach((panel, index) => {
-        // Last panel lags less: with the full 250px sink its bottom corners cross
-        // the panel's bottom edge mid-scroll and the next section slides over them.
-        // 20px keeps the corners on-screen at every width (mobile bottom padding is 24px).
-        const y = index === panels.length - 1 ? 20 : 250;
+        const panelHeight = panel.offsetHeight;
+        // Scale y distance with panel height: 30% of panel height, 20px for last panel
+        const y = index === panels.length - 1 ? 20 : panelHeight * 0.3;
+
         gsap.to(panel.querySelector('.about-panel-inner'), {
-          y,
+          y: y,
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: panel,
             start: 'bottom bottom',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
           },
         });
       });

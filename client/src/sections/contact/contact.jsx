@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./contact.css";
 import { contact } from "../../data/contact.js";
+import { sendContact } from "../../lib/sendContact.js";
 
 const options = [
   ["customer-website", "customer website"],
@@ -13,21 +14,31 @@ const options = [
 function Contact() {
   const [errors, setErrors] = useState({});
   const [note, setNote] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [cooldownRemaining, setCooldownRemaining] = useState(0);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+
+    // Check cooldown - don't allow submit if still in cooldown period
+    if (cooldownRemaining > 0) {
+      setNote(`Please wait ${Math.ceil(cooldownRemaining / 1000)} more seconds before sending again.`);
+      return;
+    }
+
     const d = new FormData(e.target);
     const first = String(d.get("first-name")).trim();
     const last = String(d.get("last-name")).trim();
     const email = String(d.get("email")).trim();
     const message = String(d.get("message")).trim();
+    const need = String(d.get("i-need")).trim();
+    const botcheck = d.get("botcheck"); // honeypot checkbox
 
     const errs = {};
     if (!first || !last) errs.name = "both name boxes, please.";
-    // shortcut: also accepts a number, since the field is "email or whatsapp"
     if (!/^(\+\d{7,15}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(email))
       errs.email = "that doesn't look like an email or a number.";
-    if (!message) errs.message = "tell me what's going on.";
+    if (message.length < 10) errs.message = "message must be at least 10 characters.";
     setErrors(errs);
 
     if (errs.name) {
@@ -40,8 +51,60 @@ function Contact() {
       setNote("");
       document.getElementById("message").focus();
     } else {
-      // no backend wired yet: a valid submit can't go anywhere
-      setNote(`no backend wired yet. email me at ${contact.email} instead.`);
+      // Call Web3Forms API
+      setIsSubmitting(true);
+      setNote("");
+
+      const abortCtrl = new AbortController();
+      const timeoutId = setTimeout(() => abortCtrl.abort(), 15000);
+
+      try {
+        const result = await sendContact(
+          {
+            name: first + " " + last,
+            email,
+            need,
+            message,
+            botcheck: botcheck === 'on', // honeypot is checked by bots, not humans
+          },
+          { signal: abortCtrl.signal }
+        );
+
+        if (!result.ok) {
+          // Missing key or API rejected without throwing
+          setNote(`Could not send. Email me directly at ${contact.email} instead.`);
+          clearTimeout(timeoutId);
+          return;
+        }
+
+        // Success - show confirmation, reset form, start cooldown
+        setNote(`Thanks! I'll get back to you at ${contact.email}.`);
+        e.target.reset();
+        setCooldownRemaining(30000); // 30 seconds
+        clearTimeout(timeoutId);
+
+        // Start cooldown timer
+        const cooldownInterval = setInterval(() => {
+          setCooldownRemaining(prev => Math.max(0, prev - 1000));
+        }, 1000);
+
+        // Stop cooldown after 30 seconds
+        setTimeout(() => {
+          clearInterval(cooldownInterval);
+          setCooldownRemaining(0);
+        }, 30000);
+      } catch (error) {
+        // Failure - show friendly error with fallback email
+        if (error.name === 'AbortError') {
+          setNote(`Request timed out. Email me directly at ${contact.email} instead.`);
+        } else if (error.message && error.message.includes('VITE_WEB3FORMS_ACCESS_KEY')) {
+          setNote(`Contact form is misconfigured. Email me directly at ${contact.email} instead.`);
+        } else {
+          setNote(`Could not send. Email me directly at ${contact.email} as a fallback.`);
+        }
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -55,6 +118,11 @@ function Contact() {
     errors[key] ? (
       <p className="form-error" id={id}>{errors[key]}</p>
     ) : null;
+
+  // Countdown text for cooldown
+  const cooldownText = cooldownRemaining > 0
+    ? `Please wait ${Math.ceil(cooldownRemaining / 1000)} more second${cooldownRemaining !== 1000 ? 's' : ''}.`
+    : '';
 
   return (
     <section id="contact" className="section section-dark contact">
@@ -133,13 +201,26 @@ function Contact() {
               ></textarea>
               {error("message-error", "message")}
             </div>
-            <button type="submit" className="btn btn-primary contact-send">
-              send it
+
+            {/* Web3Forms honeypot: hidden checkbox to trap bots - value included via FormData */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              style={{ display: 'none', position: 'absolute', left: '-9999px' }}
+              aria-hidden="true"
+              tabIndex="-1"
+            />
+
+            <button type="submit" className="btn btn-primary contact-send" disabled={isSubmitting}>
+              {isSubmitting ? "Sending..." : "send it"}
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </button>
             <p className="contact-status" role="status">{note}</p>
+            <p className="contact-cooldown" style={{ color: '#666', fontSize: '0.75rem' }}>
+              {cooldownText}
+            </p>
           </form>
         </div>
         <div className="contact-large">
