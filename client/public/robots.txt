@@ -1,0 +1,5 @@
+# robots.txt for RAMANPATRA
+User-agent: *
+Allow: /
+
+Sitemap: https://raman-dev007.vercel.app/sitemap.xml
