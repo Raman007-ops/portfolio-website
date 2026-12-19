@@ -1,144 +1,95 @@
-/* recruiters section: spec sheet on the dark shade, two columns on desktop */
+/* recruiters: full-width bands inside the shared services-box.
+   box, header, accordion rows and their dividers come from what-i-do.css */
 
 .recruiters {
+  --row-cols: 28fr 33fr 39fr 32px;
   background: var(--color-dark);
   color: var(--text);
   padding: 60px 0;
 }
 
-.recruiters-inner {
+.recruiters .container {
   max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
-.recruiters h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  margin: 0 0 12px;
-}
+/* band 2 label */
 
-.recruiters-intro {
-  color: var(--text-muted);
-  margin: 0 0 48px;
-}
-
-.recruiters-grid {
-  display: grid;
-  gap: 48px;
-}
-
-.recruiters h3 {
-  font-size: 1.25rem;
-  margin: 0 0 12px;
-}
-
-.recruiters-left p {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin: 0 0 4px;
-}
-
-.recruiters-facts {
-  margin: 0 0 32px;
-}
-
-.recruiters-facts div {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.875rem;
-}
-
-.recruiters-facts dt {
-  font-weight: 600;
-  color: var(--color-accent);
-}
-
-.recruiters-facts dd {
+.recruiters-band-label {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: 1rem;
+  padding: 16px clamp(20px, 3vw, 40px) 8px;
   margin: 0;
 }
 
-.recruiters-stack-title {
-  margin-top: 32px;
+/* --- band 3: facts / stack / links, full-width rows --- */
+
+.recruiters-info {
+  display: grid;
 }
 
-.recruiters-links-title {
-  margin-top: 32px;
+.recruiters-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.recruiters-info > div {
+  padding: 16px clamp(20px, 3vw, 40px);
+  border-bottom: 1px solid var(--border);
+}
+
+.recruiters-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 24px;
+}
+
+.recruiters-info h3.recruiters-label {
+  margin-bottom: 12px;
+}
+
+.recruiters-info p {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .recruiters-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .recruiters-links a {
-  display: inline-block;
-  margin: 8px 0;
-  color: var(--color-accent);
+  color: var(--text);
   font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-accent);
-  padding-bottom: 2px;
-  transition: opacity 0.3s;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 150ms ease-out;
 }
 
 .recruiters-links a:hover {
-  opacity: 0.8;
+  opacity: 0.7;
 }
 
-.recruiters-projects {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.recruiters-projects li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.recruiters-projects li:first-child {
-  border-top: 1px solid var(--border);
-}
-
-.recruiters-project-head {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.recruiters-project-meta {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  margin: 4px 0 0;
-}
-
-.recruiters-project-meta a {
-  color: var(--color-accent);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-accent);
-}
-
-.recruiters-project-meta a:hover {
-  opacity: 0.8;
-}
+/* band 4: closing line, bottom of the box */
 
 .recruiters-closing {
+  padding: 20px clamp(20px, 3vw, 40px);
+  margin: 0;
+  font-size: 0.9375rem;
   color: var(--text-muted);
-  font-size: 0.875rem;
-  line-height: 1.7;
-  margin: 40px 0 0;
 }
 
-/* desktop: clear two-column spec sheet */
-@media (min-width: 768px) {
-  .recruiters-grid {
-    grid-template-columns: 5fr 7fr;
+@media (max-width: 768px) {
+  .recruiters-cols,
+  .recruiters-links {
+    grid-template-columns: 1fr;
   }
 }

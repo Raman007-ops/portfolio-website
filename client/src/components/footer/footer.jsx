@@ -1,27 +1,35 @@
 import './footer.css';
+import { contact } from '../../data/contact.js';
+
+const links = [
+  { label: 'github ↗', href: contact.github },
+  { label: 'linkedin ↗', href: contact.linkedin },
+  { label: 'whatsapp ↗', href: contact.whatsappHref },
+  { label: 'email', href: contact.emailHref },
+];
 
 function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer-content">
-          <a href="#top" className="footer-wordmark">RAMANPATRA</a>
-          <p className="footer-text">
-            RAMANPATRA · backend developer
-            made in kolkata. powered by chai. probably.
-            © 2026
-          </p>
-          <div className="footer-links">
-            <a href="https://github.com/Raman007-ops" className="footer-link" target="_blank" rel="noopener noreferrer">
-              GitHub
+      <div className="footer-bar">
+        <p className="footer-copy">
+          © {new Date().getFullYear()} Raman Patra · Kolkata, India
+        </p>
+        <div className="footer-links">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              className="footer-link"
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              {link.label}
             </a>
-            <a href="https://linkedin.com/in/ramanpatra" className="footer-link" target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-            <a href="mailto:raman007@example.com" className="footer-link">
-              email
-            </a>
-          </div>
+          ))}
+          <a className="footer-link" href="#top" aria-label="back to top">
+            back to top ↑
+          </a>
         </div>
       </div>
     </footer>

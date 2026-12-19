@@ -2,6 +2,7 @@
 
 import heroImg from '../../assets/images/Hero.jpg';
 import './hero.css';
+import { contact } from '../../data/contact.js';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 
@@ -99,7 +100,7 @@ function Hero() {
         </span>
         <span className="hero-corner hero-corner-br">
           Kolkata, India<br />
-          raman007@example.com
+          {contact.email}
         </span>
 
         {/* Accessible Heading (Hidden from view, but semantic) */}

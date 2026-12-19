@@ -4,110 +4,323 @@
   max-width: 1100px;
 }
 
-.what-i-do-header {
-  margin-bottom: clamp(32px, 5vw, 72px);
+/* row grid: index | title | description | arrow (title ~28%, description ~65%) */
+.what-i-do {
+  --row-cols: 28fr 33fr 39fr 32px;
 }
 
-.what-i-do-title {
-  font-size: clamp(2rem, 4vw, 3rem);
+/* --- label above the box --- */
+
+.section-label {
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+}
+
+/* --- container box --- */
+
+.services-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--color-main);
+  overflow: hidden;
+}
+
+/* --- header: heading centered, full container width --- */
+
+.services-header {
+  display: grid;
+  grid-template-columns: var(--row-cols);
+}
+
+.services-heading {
+  grid-column: 1 / -1;
+  text-align: center;
+  border-bottom: 1px solid var(--color-accent);
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px)
+    clamp(28px, 4vw, 48px);
+}
+
+.services-count {
+  display: block;
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--text-muted);
   margin: 0 0 12px;
 }
 
-.what-i-do-sub {
+.services-title {
+  text-transform: uppercase;
+  /* was clamp(2rem, 5vw, 3.5rem), scaled 0.85x; never wraps */
+  font-size: clamp(1.7rem, 4.25vw, 2.975rem);
+  white-space: nowrap;
+  margin: 0 0 12px;
+}
+
+.services-sub {
+  color: var(--text-muted);
+  margin: 0 auto;
+  font-size: 0.875rem;
+  max-width: 34ch;
+}
+
+/* --- rows: dim dividers, bright ones around the open row --- */
+
+.service-row {
+  border-bottom: 1px solid var(--border);
+}
+
+.service-row.open {
+  border-bottom-color: var(--color-accent);
+}
+
+.service-row:has(+ .service-row.open) {
+  border-bottom-color: var(--color-accent);
+}
+
+.service-row:last-child {
+  border-bottom: none;
+}
+
+.service-header {
+  display: grid;
+  grid-template-columns: var(--row-cols);
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px clamp(20px, 3vw, 40px);
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-header:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.service-index {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-accent);
+}
+
+.service-title {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: clamp(1rem, 2vw, 1.375rem);
+}
+
+/* arrow: far right, down-right closed / up-right open */
+.arrow {
+  grid-column: 4;
+  justify-self: end;
+  color: var(--color-accent);
+  transition: transform 300ms ease-out;
+  transform: rotate(90deg);
+}
+
+.service-row.open .arrow {
+  transform: rotate(0deg);
+}
+
+/* --- expandable panel: 0fr -> 1fr --- */
+
+.service-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms ease-out,
+    visibility 300ms;
+}
+
+.service-row.open .service-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* two columns: index col (matches the 28fr index of the row headers), then
+   the wide content area from the title's left edge to the arrow column */
+.service-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  display: grid;
+  grid-template-columns: calc(28 / 100 * (100% - 32px)) 1fr;
+  padding: 12px clamp(20px, 3vw, 40px) 20px;
+}
+
+.service-row.open .service-panel-inner {
+  opacity: 1;
+}
+
+/* caption bottom of index col; everything else lives in the wide area */
+.service-caption {
+  grid-column: 1;
+  align-self: end;
+  font-size: 0.75rem;
   color: var(--text-muted);
   margin: 0;
 }
 
-.product {
+.cta-frame {
+  position: relative;
+}
+
+/* corner brackets: TL + BR */
+.cta-frame::before,
+.cta-frame::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.cta-frame::before {
+  top: -8px;
+  left: -8px;
+  border-top: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+}
+
+.cta-frame::after {
+  bottom: -8px;
+  right: -8px;
+  border-bottom: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+/* wide area: summary + forWho, multi-column bullets, CTA */
+.service-details {
+  grid-column: 2;
   display: grid;
   gap: 12px;
-  padding: clamp(24px, 3vw, 48px) 0;
-  border-top: 1px solid rgba(207, 207, 207, 0.2);
-  transition: background 0.3s;
+  align-content: start;
 }
 
-.product:last-of-type {
-  border-bottom: 1px solid rgba(207, 207, 207, 0.2);
+.service-copy {
+  display: grid;
+  gap: 6px;
 }
 
-/* hover state: tint only, no layout shift */
-.product:hover {
-  background: var(--surface);
-}
-
-.product-num {
-  font-family: var(--font-heading);
-  font-size: 2rem;
-  color: var(--color-accent);
-  line-height: 1.2;
-}
-
-.product-head h3 {
-  font-size: 1.5rem;
-  margin: 0 0 4px;
-}
-
-.product-pitch {
-  font-size: 1.125rem;
-  font-weight: 500;
+.service-summary {
   margin: 0;
-}
-
-.product-detail {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-size: 0.9375rem;
   line-height: 1.6;
+  color: var(--text);
 }
 
-.product-detail p {
+.service-for-who {
   margin: 0;
-}
-
-.product-detail p + p {
-  margin-top: 12px;
-}
-
-.product-cta {
-  display: inline-block;
-  justify-self: start;
-  color: var(--color-accent);
   font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-accent);
-  padding-bottom: 2px;
-  transition: opacity 0.3s;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
-.product-cta:hover {
-  opacity: 0.8;
+/* column count set from the points length via data-cols (3 for 5-6, 2 otherwise) */
+.service-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: 12px 24px;
 }
 
-/* desktop: one product per row, heading | content | CTA */
-@media (min-width: 769px) {
-  .product {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto;
-    column-gap: clamp(24px, 4vw, 64px);
-    align-items: start;
+.service-points[data-cols='2'] {
+  --cols: 2;
+}
+
+.service-points li {
+  position: relative;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+  padding-left: 18px;
+}
+
+/* accent marker, no boxes or borders */
+.service-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+}
+
+.service-details .cta-frame {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+/* --- tablet & mobile: heading full width, row header one line, panel stacked --- */
+
+@media (max-width: 768px) {
+  .services-header {
+    grid-template-columns: 1fr;
   }
 
-  .product-head {
+  .services-heading {
     grid-column: 1;
   }
 
-  .product-detail {
-    grid-column: 2;
+  .service-header {
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
   }
 
-  .product-cta {
-    grid-column: 3;
-    justify-self: end;
-    align-self: center;
-    white-space: nowrap;
+  .service-panel-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* stacked order: caption, then details (copy, bullets, CTA) */
+  .service-caption {
+    grid-column: 1;
+    order: 1;
+    align-self: auto;
+  }
+
+  .service-details {
+    grid-column: 1;
+    order: 2;
+  }
+
+  .service-points {
+    --cols: 2;
+  }
+
+  .service-title {
+    font-size: 1rem;
   }
 }
 
-.what-i-do-note {
-  color: var(--text-muted);
-  margin: 48px 0 24px;
+/* heading must stay on one line: scale down instead of wrap */
+@media (max-width: 480px) {
+  .services-title {
+    font-size: 5vw;
+  }
+
+  .service-points {
+    --cols: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-panel,
+  .service-panel-inner,
+  .arrow,
+  .btn {
+    transition: none;
+  }
 }

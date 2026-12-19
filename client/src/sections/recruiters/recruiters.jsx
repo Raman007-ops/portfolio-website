@@ -1,112 +1,139 @@
+import { useState } from "react";
 import "./recruiters.css";
+import ServiceAccordion from "../what-i-do/ServiceAccordion.jsx";
+import "../what-i-do/what-i-do.css";
+import { contact } from "../../data/contact.js";
+
+const projects = [
+  {
+    id: "projectflow",
+    index: "01",
+    title: "ProjectFlow",
+    summary:
+      "a multi-tenant project management saas. i built the whole backend: auth, organizations, tasks, comments, invites, real-time notifications.",
+    ctaLabel: "github ↗",
+    ctaHref: contact.projects.projectFlow,
+    ctaTarget: "_blank",
+    ctaRel: "noopener noreferrer",
+  },
+  {
+    id: "securebrowserguard",
+    index: "02",
+    title: "SecureBrowserGuard",
+    summary:
+      "a browser extension that catches suspicious and malicious links before you click them.",
+    ctaLabel: "github ↗",
+    ctaHref: contact.projects.secureBrowserGuard,
+    ctaTarget: "_blank",
+    ctaRel: "noopener noreferrer",
+  },
+  {
+    id: "retailos",
+    index: "03",
+    title: "RetailOS",
+    // TODO(retailos): docs mark the one-liner as a placeholder — swap when copy is confirmed
+    summary: "[RETAILOS_ONE_LINER]",
+    ctaLabel: "github ↗",
+    ctaHref: contact.projects.retailOS,
+    ctaTarget: "_blank",
+    ctaRel: "noopener noreferrer",
+  },
+];
+
+const links = [
+  // TODO(resume): docs mark this [RESUME_PDF_URL] — swap when the pdf is uploaded
+  { label: "resume ↗", href: "#" },
+  { label: "github ↗", href: contact.github, external: true },
+  { label: "linkedin ↗", href: contact.linkedin, external: true },
+  { label: "email me", href: contact.emailHref },
+];
+
+const facts = [
+  { label: "role", value: "backend developer (fresher, btech cs '26)" },
+  { label: "based in", value: "kolkata, india" },
+  { label: "open to", value: "full-time roles + internships" },
+];
+
+const stack = [
+  {
+    label: "languages & frameworks",
+    value: "node.js / typescript / express / nestjs",
+  },
+  {
+    label: "databases",
+    value: "postgresql / mongodb / redis / cassandra",
+  },
+  {
+    label: "tools",
+    value: "postman / vitest / docker / git / linux / grafana / prometheus",
+  },
+];
 
 function Recruiters() {
-  const links = [
-    // TODO(resume): docs mark this [RESUME_PDF_URL] — swap when the pdf is uploaded
-    { label: "resume ↗", href: "#", todo: true },
-    { label: "github ↗", href: "https://github.com/Raman007-ops" },
-    // TODO(linkedin): docs mark this [LINKEDIN_URL] — add the real URL
-    { label: "linkedin ↗", href: "#", todo: true },
-    // TODO(email): docs mark this [EMAIL] — swap when the address is confirmed
-    { label: "email me", href: "mailto:raman007@example.com", todo: true },
-  ];
-
-  const projects = [
-    {
-      name: "projectflow",
-      blurb:
-        "a multi-tenant project management saas. i built the whole backend: auth, organizations, tasks, comments, invites, real-time notifications.",
-      href: "https://github.com/Raman007-ops/project_manageent-saas",
-    },
-    {
-      name: "securebrowserguard",
-      blurb: "a browser extension that catches suspicious and malicious links before you click them.",
-      href: "https://github.com/Raman007-ops/phishing-detection-Extension",
-    },
-    {
-      // TODO(retailos): docs mark both the link and the one-liner as placeholders
-      name: "retailos",
-      blurb: "[RETAILOS_ONE_LINER]",
-      href: "#",
-      todo: true,
-    },
-  ];
+  const [activeId, setActiveId] = useState(projects[0].id);
+  const toggle = (id) => setActiveId((c) => (c === id ? null : id));
 
   return (
     <section id="recruiters" className="recruiters">
-      <div className="recruiters-inner">
-        <header className="recruiters-header">
-          <h2>are you a recruiter? 👀</h2>
-          <p className="recruiters-intro">
-            hi!! skip the scroll. here's everything you need.
-          </p>
-        </header>
+      <div className="container">
+        <div className="services-box">
+          <header className="services-header">
+            <div className="services-heading">
+              <h2 className="services-title">are you a recruiter? 👀</h2>
+              <p className="services-sub">
+                hi!! skip the scroll. here's everything you need.
+              </p>
+            </div>
+          </header>
 
-        <div className="recruiters-grid">
-          <div className="recruiters-left">
-            <dl className="recruiters-facts">
-              <div>
-                <dt>role</dt>
-                <dd>backend developer (fresher, btech cs '26)</dd>
-              </div>
-              <div>
-                <dt>based in</dt>
-                <dd>kolkata, india</dd>
-              </div>
-              <div>
-                <dt>open to</dt>
-                <dd>full-time roles + internships</dd>
-              </div>
-            </dl>
+          <h3 className="recruiters-band-label">things i've built</h3>
+          <ServiceAccordion
+            services={projects}
+            activeId={activeId}
+            onToggle={toggle}
+          />
 
-            <h3 className="recruiters-stack-title">stack</h3>
-            <p>languages &amp; frameworks — node.js, typescript, express, nestjs</p>
-            <p>databases — postgresql, mongodb, redis, cassandra</p>
-            <p>tools — postman, vitest, docker, git, linux, grafana, prometheus</p>
-
-            <h3 className="recruiters-links-title">links</h3>
-            <ul className="recruiters-links">
-              {links.map((link) => (
-                <li key={link.label}>
+          <div className="recruiters-info">
+            <div className="recruiters-cols">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <span className="recruiters-label">{fact.label}</span>
+                  <p>{fact.value}</p>
+                </div>
+              ))}
+            </div>
+            <div>
+              <h3 className="recruiters-label">stack</h3>
+              <div className="recruiters-cols">
+                {stack.map((item) => (
+                  <div key={item.label}>
+                    <span className="recruiters-label">{item.label}</span>
+                    <p>{item.value}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="recruiters-label">links</h3>
+              <div className="recruiters-links">
+                {links.map((link) => (
                   <a
+                    key={link.label}
                     href={link.href}
-                    target={link.todo ? undefined : "_blank"}
-                    rel={link.todo ? undefined : "noopener noreferrer"}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
                   >
                     {link.label}
                   </a>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="recruiters-right">
-            <h3>things i've built</h3>
-            <ul className="recruiters-projects">
-              {projects.map((project) => (
-                <li key={project.name}>
-                  <p className="recruiters-project-head">
-                    <strong>{project.name}</strong> — {project.blurb}
-                  </p>
-                  <p className="recruiters-project-meta">
-                    <a
-                      href={project.href}
-                      target={project.todo ? undefined : "_blank"}
-                      rel={project.todo ? undefined : "noopener noreferrer"}
-                    >
-                      github ↗
-                    </a>
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <p className="recruiters-closing">
-              yes, i'm actually open to work. no, this isn't a bit.
-              <br />
-              ps: the resume is a real pdf. your ats can relax. 📄
-            </p>
-          </div>
+          <p className="recruiters-closing">
+            yes, i'm actually open to work. no, this isn't a bit. ps: the
+            resume is a real pdf. your ats can relax. 📄
+          </p>
         </div>
       </div>
     </section>
