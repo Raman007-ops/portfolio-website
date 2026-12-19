@@ -1,7 +1,7 @@
 /* About: Raman Patra, Backend Developer portfolio - Three Editorial Panels with GSAP ScrollTrigger */
 
 import './about.css';
-import whoAmI from '../../assets/images/who_am_i.jpg';
+import whoAmI from '../../assets/images/about.png';
 import whatIDo from '../../assets/images/what_i_do.jpg';
 import howIWork from '../../assets/images/how_i_work_process.png';
 import { gsap } from 'gsap';
@@ -92,7 +92,7 @@ function About() {
   return (
     <section id="about" className="about-section" ref={sectionRef}>
       <div className="about-panels">
-        {PANELS.map((panel, index) => (
+        {PANELS.map((panel) => (
           <div key={panel.label} className="about-panel">
             <div className="about-panel-inner">
               <div className="about-panel-image">

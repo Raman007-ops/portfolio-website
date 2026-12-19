@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | RAMANPATRA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@200..800&display=swap');
+
+      :root {
+        --color-main: #141414;
+        --color-dark: #080808;
+        --color-light: #CFCFCF;
+        --color-accent: #F2F2F2;
+
+        --text: var(--color-light);
+        --text-muted: rgba(207, 207, 207, 0.65);
+        --surface: rgba(207, 207, 207, 0.06);
+        --border: rgba(207, 207, 207, 0.12);
+
+        --font-heading: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+        --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #080808;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-weight: 400;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow-x: clip;
+      }
+
+      .container {
+        max-width: 600px;
+        padding: 0 24px;
+      }
+
+      h1 {
+        font-family: var(--font-heading);
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: 400;
+        line-height: 1.1;
+        color: var(--text);
+        margin-bottom: 1rem;
+      }
+
+      p {
+        color: var(--text-muted);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 4px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        background: var(--color-accent);
+        color: var(--color-main);
+        transition: opacity 0.3s;
+      }
+
+      .btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>404</h1>
+      <p>This page doesn't exist. Head back to the homepage.</p>
+      <a class="btn" href="/">Go to homepage</a>
+    </div>
+  </body>
+</html>

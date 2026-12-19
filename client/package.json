@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "prebuild": "node scripts/prebuild.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -26,5 +27,8 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "vite": "^8.4.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }

@@ -70,8 +70,7 @@ const MaskedHeading = ({
   const words = useMemo(() => String(text).split(/\s+/).filter(Boolean), [text]);
   const glyphs = useMemo(() => words.flatMap((word, w) => Array.from(word).map(char => ({ char, w }))), [words]);
 
-  const settingsRef = useRef({});
-  settingsRef.current = {
+  const settingsRef = useRef({
     fillScale,
     parallax,
     drift,
@@ -81,7 +80,7 @@ const MaskedHeading = ({
     grayscale,
     textScale,
     spotlight
-  };
+  });
 
   const place = useCallback(() => {
     const root = rootRef.current;

@@ -31,8 +31,8 @@ const projects = [
     id: "retailos",
     index: "03",
     title: "RetailOS",
-    // TODO(retailos): docs mark the one-liner as a placeholder — swap when copy is confirmed
-    summary: "[RETAILOS_ONE_LINER]",
+    summary:
+      "a enterprise-grade retail operations platform for distributors, wholesalers and retailers. i built the full backend: inventory, billing, multi-tenant access, real-time notifications, and dashboards.",
     ctaLabel: "github ↗",
     ctaHref: contact.projects.retailOS,
     ctaTarget: "_blank",
@@ -41,8 +41,7 @@ const projects = [
 ];
 
 const links = [
-  // TODO(resume): docs mark this [RESUME_PDF_URL] — swap when the pdf is uploaded
-  { label: "resume ↗", href: "#" },
+  { label: "resume ↗", href: contact.resume, target: "_blank", rel: "noopener noreferrer" },
   { label: "github ↗", href: contact.github, external: true },
   { label: "linkedin ↗", href: contact.linkedin, external: true },
   { label: "email me", href: contact.emailHref },
@@ -70,7 +69,7 @@ const stack = [
 ];
 
 function Recruiters() {
-  const [activeId, setActiveId] = useState(projects[0].id);
+  const [activeId, setActiveId] = useState(null);
   const toggle = (id) => setActiveId((c) => (c === id ? null : id));
 
   return (

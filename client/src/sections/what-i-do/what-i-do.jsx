@@ -6,7 +6,7 @@ import ServicesHeader from './ServicesHeader.jsx';
 import ServiceAccordion from './ServiceAccordion.jsx';
 
 function WhatIDo() {
-  const [activeId, setActiveId] = useState(services[0].id);
+  const [activeId, setActiveId] = useState(null);
   const toggle = (id) => setActiveId((current) => (current === id ? null : id));
 
   return (

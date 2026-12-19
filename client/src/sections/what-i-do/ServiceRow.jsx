@@ -22,6 +22,7 @@ function ServiceRow({ service, open, onToggle }) {
         role="region"
         aria-label={service.title}
         aria-hidden={!open}
+        inert={!open}
         className="service-panel"
       >
         <div className="service-panel-inner">
