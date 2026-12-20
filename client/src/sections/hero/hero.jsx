@@ -103,8 +103,8 @@ function Hero() {
           {contact.email}
         </span>
 
-        {/* Visible page heading — one h1 for SEO and accessibility */}
-        <h1 className="hero-title">RAMANPATRA · backend developer</h1>
+        {/* Visually hidden page heading — one h1 for SEO and screen readers */}
+        <h1 className="sr-only">RAMANPATRA · backend developer</h1>
 
         {/* Marquee Track (Behind portrait) */}
         <div className="hero-marquee-viewport" aria-hidden="true">
